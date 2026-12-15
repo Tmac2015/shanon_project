@@ -204,7 +204,7 @@ export async function queryTable(
     return {
       ...mock,
       source: "mock",
-      message: `MySQL unreachable (${message}); using sample data`,
+      message: `MySQL at ${envConfig().host}:${envConfig().port} unreachable from this host (${message}). Sample data shown. Direct no-proxy TCP is used; if your PC reaches this intranet IP but cloud does not, fill MYSQL_PASSWORD for when the published host is on that network.`,
     };
   }
 }
